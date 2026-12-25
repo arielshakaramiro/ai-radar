@@ -11,7 +11,9 @@ describe('leaderboard', () => {
   test('openVsClosed gives null when a side is missing', () =>
     expect(openVsClosed(s)).toEqual([{ date: '2026-01-01', open: 1450, closed: 1500 }, { date: '2026-01-08', open: null, closed: 1510 }]));
   test('frontier takes best rating per org per date', () =>
-    expect(frontierByOrg(s, 6)).toEqual([{ date: '2026-01-01', a: 1500, b: 1450 }, { date: '2026-01-08', a: 1510 }]));
+    expect(frontierByOrg([...s, { ...s[2], date: '2026-01-08' }], 6)).toEqual([
+      { date: '2026-01-01', a: 1500, b: 1450 }, { date: '2026-01-08', a: 1510, b: 1450 },
+    ]));
   test('frontier keeps only orgs leading in the latest snapshot', () =>
     expect(frontierByOrg(s, 1)[0]).toEqual({ date: '2026-01-01', a: 1500 }));
 });
