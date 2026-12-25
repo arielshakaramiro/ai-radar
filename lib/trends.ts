@@ -27,7 +27,11 @@ export function weeklyCounts(repos: Repo[], field: 'topics' | 'language', weeks:
       names.set(n, (names.get(n) ?? new Set()).add(r.repo));
     }
   }
-  const recent = [...byWeek].sort(([a], [b]) => a.localeCompare(b)).slice(-weeks);
+  // A week that has not ended yet would look like a drop, so it is shown only when there is nothing else.
+  const latest = repos.reduce((max, r) => (r.date > max ? r.date : max), '');
+  const all = [...byWeek].sort(([a], [b]) => a.localeCompare(b));
+  const full = all.filter(([monday]) => Date.parse(monday) + 6 * 86_400_000 <= Date.parse(latest));
+  const recent = (full.length ? full : all).slice(-weeks);
   const totals = new Map<string, number>();
   for (const [, names] of recent)
     for (const [n, set] of names) totals.set(n, (totals.get(n) ?? 0) + set.size);

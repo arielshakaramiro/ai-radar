@@ -1,8 +1,11 @@
+import { pageTitle } from '@/lib/metadata';
 import { ModelsView } from '@/components/ModelsView';
 import { Freshness } from '@/components/Freshness';
 import { loadData } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import type { Lang, Meta } from '@/lib/types';
+
+export const generateMetadata = pageTitle('models');
 
 export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;

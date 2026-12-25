@@ -1,7 +1,10 @@
+import { pageTitle } from '@/lib/metadata';
 import { LeaderboardView } from '@/components/LeaderboardView';
 import { loadData } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import type { Lang, Leaderboard, Meta } from '@/lib/types';
+
+export const generateMetadata = pageTitle('leaderboard');
 
 export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
