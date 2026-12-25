@@ -61,6 +61,7 @@ button:disabled { opacity: .4; cursor: default; }
 .hits { position: absolute; z-index: 30; right: 0; width: max(100%, min(420px, 90vw)); max-height: 70vh; overflow: auto; margin: 8px 0 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--cut); box-shadow: 0 24px 60px rgb(0 0 0 / 0.55); }
 .hits li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; font-size: .92rem; }
 .hits li:last-child { border: 0; }
+.hits li span { flex: none; white-space: nowrap; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(640px, 82svh); border-bottom: 1px solid var(--line); }
