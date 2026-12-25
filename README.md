@@ -16,7 +16,9 @@
 
 <br>
 
-<a href="https://ai-radar-drab.vercel.app"><img src="docs/home.jpg" width="100%" alt="Overview page"></a>
+<a href="https://cdn.jsdelivr.net/gh/arielshakaramiro/ai-radar@c3d34c76f957482255f156e7a130b31aa98bcb55/docs/demo.mp4"><img src="docs/demo-loop.webp" width="100%" alt="Animated preview of AI Radar: overview, leaderboard, search, weekly brief and language switch"></a>
+
+<p align="center"><sub>Silent preview. Click it, or the demo button, to watch with sound.</sub></p>
 
 ## What you can do
 
