@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-sans/600.css';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { Backdrop } from '@/components/Backdrop';
 import { Nav } from '@/components/Nav';
 import { t } from '@/lib/i18n';
 import { LANGS, type Lang } from '@/lib/types';
@@ -28,6 +29,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   return (
     <html lang={lang}>
       <body>
+        <Backdrop />
         <Nav lang={lang as Lang} />
         <main>{children}</main>
       </body>

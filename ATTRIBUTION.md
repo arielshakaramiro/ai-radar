@@ -1,6 +1,6 @@
 # Attribution
 
-- Radar and SpotlightCard in `components/vendor/`: [React Bits](https://github.com/DavidHDev/react-bits), used as part of this website under the license below.
+- Topography and SpotlightCard in `components/vendor/`: [React Bits](https://github.com/DavidHDev/react-bits), used as part of this website under the license below.
 - Bricolage Grotesque and IBM Plex Sans (via Fontsource): SIL OFL 1.1.
 
 MIT + Commons Clause License Condition v1.0

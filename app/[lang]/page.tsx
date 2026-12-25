@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { BriefArticle } from '@/components/BriefArticle';
 import { ExternalLink } from '@/components/DataTable';
-import { Hero } from '@/components/Hero';
+import { CountUp } from '@/components/CountUp';
+import { SplitWords } from '@/components/SplitWords';
 import SpotlightCard from '@/components/vendor/SpotlightCard';
 import { Freshness } from '@/components/Freshness';
 import { loadBriefs, loadData } from '@/lib/data';
@@ -28,19 +29,21 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   ] as const;
   return (
     <>
-      <Hero>
-        <h1>{t(lang, 'tagline')}</h1>
+      <div className="hero">
+        <div className="hero__body">
+        <h1><SplitWords text={t(lang, 'tagline')} /></h1>
         {brief && (
           <>
             <dl className="stats">
               {([['countPapers', brief.counts.papers], ['countModels', brief.counts.models], ['countRepos', brief.counts.aiRepos]] as const).map(([k, n]) => (
-                <div key={k}><dt>{t(lang, k)}</dt><dd>{n.toLocaleString(lang)}</dd></div>
+                <div key={k}><dt>{t(lang, k)}</dt><dd><CountUp value={n} /></dd></div>
               ))}
             </dl>
             <p className="fresh">{brief.week.from} – {brief.week.to}</p>
           </>
         )}
-      </Hero>
+      </div>
+      </div>
       {brief ? (
         <div className="latest">
           <BriefArticle lang={lang} brief={brief} heading={t(lang, 'latestBrief')} counts={false} />
