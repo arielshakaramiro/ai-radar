@@ -3,7 +3,7 @@
 <img src="docs/header.svg" width="100%" alt="AI Radar: new papers, models, leaderboards and trending repos in one place">
 
 <p>
-  <a href="https://github.com/user-attachments/assets/52d3763f-d25c-4870-b0d3-57108b516597"><img src="docs/button-demo.svg" height="48" alt="Watch the demo (0:44)"></a>&nbsp;&nbsp;
+  <a href="https://cdn.jsdelivr.net/gh/arielshakaramiro/ai-radar@c3d34c76f957482255f156e7a130b31aa98bcb55/docs/demo.mp4"><img src="docs/button-demo.svg" height="48" alt="Watch the demo (0:44)"></a>&nbsp;&nbsp;
   <a href="https://ai-radar-drab.vercel.app"><img src="docs/button-live.svg" height="48" alt="Open the live site"></a>
 </p>
 
