@@ -179,3 +179,11 @@ body:has(main table) .backdrop { opacity: .5; }
 @keyframes word-in { from { opacity: 0; transform: translateY(.5em); filter: blur(12px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-100%); } }
+
+/* long reading sits on a solid panel, and the terrain recedes once the hero is scrolled past */
+.latest, main > article.brief, .archive { background: rgb(8 26 33 / .93); border: 1px solid var(--line); border-radius: var(--cut); }
+main > .latest, main > article.brief, main > .archive { width: calc(100% - 48px); max-width: 1152px; padding: 28px clamp(18px, 3vw, 36px); margin-block: 32px; }
+@supports (animation-timeline: scroll()) {
+  .backdrop { animation: recede linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+}
+@keyframes recede { to { opacity: .35; } }

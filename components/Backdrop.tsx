@@ -21,9 +21,9 @@ export function Backdrop() {
   return (
     <div className="backdrop" aria-hidden="true">
       {still !== null && (
-        <Topography color="#ff6a3d" lineCount={18} lineWidth={1.1} speed={still ? 0 : 0.22} morph={still ? 0 : 0.2}
-          glow={0.6} fog={0.3} brightness={1.5} dpr={1} intro={!still} mouseInteraction={!still}
-          clickEffect={still ? 'none' : 'pulse'} markers="plus" />
+        <Topography color="#ff6a3d" lineCount={14} lineWidth={1.1} speed={still ? 0 : 0.22} morph={still ? 0 : 0.2}
+          glow={0.3} fog={0.45} brightness={1} dpr={1} intro={!still} mouseInteraction={!still}
+          clickEffect={still ? 'none' : 'pulse'} />
       )}
     </div>
   );

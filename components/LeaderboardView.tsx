@@ -14,7 +14,7 @@ export function LeaderboardView({ lang, board, dates }: { lang: Lang; board: Lea
   const slots = labSlots(orgs);
   return (
     <>
-      <Freshness key={arena} lang={lang} date={dates[arena]} maxDays={10} />
+      <Freshness key={`fresh-${arena}`} lang={lang} date={dates[arena]} maxDays={10} />
       <div className="seg" role="group" aria-label={t(lang, 'arena')}>
         {ARENAS.map((a) => <button key={a} type="button" aria-pressed={a === arena} onClick={() => setArena(a)}>{a}</button>)}
       </div>
@@ -22,7 +22,7 @@ export function LeaderboardView({ lang, board, dates }: { lang: Lang; board: Lea
         keys={orgs.map((o) => ({ name: o, label: o, slot: slots[o], dash: !isKnownLab(o) }))} />
       <LineFigure fit title={t(lang, 'gap')} data={board.openVsClosed[arena] as unknown as Series[]}
         keys={[{ name: 'closed', label: t(lang, 'closed'), slot: 1 }, { name: 'open', label: t(lang, 'open'), slot: 2 }]} />
-      <DataTable key={arena} lang={lang} rows={board.latest.filter((s) => s.arena === arena)} rowKey={(s) => s.model}
+      <DataTable key={`table-${arena}`} lang={lang} rows={board.latest.filter((s) => s.arena === arena)} rowKey={(s) => s.model}
         filters={[]} get={() => ''}
         columns={[
           { head: t(lang, 'rank'), num: true, cell: (s) => s.rank },
