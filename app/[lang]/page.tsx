@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { BriefArticle } from '@/components/BriefArticle';
 import { ExternalLink } from '@/components/DataTable';
+import { Hero } from '@/components/Hero';
+import SpotlightCard from '@/components/vendor/SpotlightCard';
 import { Freshness } from '@/components/Freshness';
 import { loadBriefs, loadData } from '@/lib/data';
 import { t } from '@/lib/i18n';
@@ -26,19 +28,33 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   ] as const;
   return (
     <>
-      <h1>{t(lang, 'tagline')}</h1>
+      <Hero>
+        <h1>{t(lang, 'tagline')}</h1>
+        {brief && (
+          <>
+            <dl className="stats">
+              {([['countPapers', brief.counts.papers], ['countModels', brief.counts.models], ['countRepos', brief.counts.aiRepos]] as const).map(([k, n]) => (
+                <div key={k}><dt>{t(lang, k)}</dt><dd>{n.toLocaleString(lang)}</dd></div>
+              ))}
+            </dl>
+            <p className="fresh">{brief.week.from} – {brief.week.to}</p>
+          </>
+        )}
+      </Hero>
       {brief ? (
-        <>
-          <BriefArticle lang={lang} brief={brief} heading={t(lang, 'latestBrief')} />
-          <p><Link href={`/${lang}/briefs`}>{t(lang, 'briefs')}</Link></p>
-        </>
+        <div className="latest">
+          <BriefArticle lang={lang} brief={brief} heading={t(lang, 'latestBrief')} counts={false} />
+          <p><Link className="more" href={`/${lang}/briefs`}>{t(lang, 'briefs')}</Link></p>
+        </div>
       ) : <p className="fresh">{t(lang, 'noBrief')}</p>}
       <div className="sources">
         {sources.map((s) => (
           <section key={s.key}>
-            <h2><Link href={`/${lang}/${s.key}`}>{t(lang, s.key)}</Link></h2>
-            <Freshness lang={lang} date={s.date} maxDays={s.max} />
-            <ol>{s.items.slice(0, 5).map((i) => <li key={i.name}><ExternalLink href={i.url}>{i.name}</ExternalLink></li>)}</ol>
+            <SpotlightCard className="panel" spotlightColor="#ff6a3d" intensity={0.14} spotlightSize={320}>
+              <h2><Link href={`/${lang}/${s.key}`}>{t(lang, s.key)}</Link></h2>
+              <Freshness lang={lang} date={s.date} maxDays={s.max} />
+              <ol>{s.items.slice(0, 5).map((i) => <li key={i.name}><ExternalLink href={i.url}>{i.name}</ExternalLink></li>)}</ol>
+            </SpotlightCard>
           </section>
         ))}
       </div>

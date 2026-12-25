@@ -13,7 +13,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
     <>
       <h1>{t(lang, 'briefs')}</h1>
       {briefs.length === 0 ? <p>{t(lang, 'noBrief')}</p> : (
-        <ul>{briefs.map((b) => <li key={b.week.id}><Link href={`/${lang}/briefs/${b.week.id}`}>{b.week.from} – {b.week.to}</Link></li>)}</ul>
+        <ul className="archive">{briefs.map((b) => <li key={b.week.id}><Link href={`/${lang}/briefs/${b.week.id}`}>{b.week.from} – {b.week.to}</Link></li>)}</ul>
       )}
     </>
   );

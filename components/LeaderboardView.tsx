@@ -15,12 +15,8 @@ export function LeaderboardView({ lang, board, dates }: { lang: Lang; board: Lea
   return (
     <>
       <Freshness key={arena} lang={lang} date={dates[arena]} maxDays={10} />
-      <div className="filters">
-        <label>{t(lang, 'arena')}
-          <select value={arena} onChange={(e) => setArena(e.target.value as Arena)}>
-            {ARENAS.map((a) => <option key={a}>{a}</option>)}
-          </select>
-        </label>
+      <div className="seg" role="group" aria-label={t(lang, 'arena')}>
+        {ARENAS.map((a) => <button key={a} type="button" aria-pressed={a === arena} onClick={() => setArena(a)}>{a}</button>)}
       </div>
       <LineFigure fit title={t(lang, 'frontier')} data={frontier}
         keys={orgs.map((o) => ({ name: o, label: o, slot: slots[o], dash: !isKnownLab(o) }))} />
