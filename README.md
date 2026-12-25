@@ -6,6 +6,8 @@ One bilingual (EN/ID) site over four self-updating trackers: new arXiv papers, n
 
 [![ci](https://github.com/arielshakaramiro/ai-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/arielshakaramiro/ai-radar/actions/workflows/ci.yml)
 
+https://github.com/user-attachments/assets/52d3763f-d25c-4870-b0d3-57108b516597
+
 ![Overview page](docs/home.jpg)
 
 ## Pages
