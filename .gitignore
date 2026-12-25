@@ -1,0 +1,9 @@
+node_modules/
+.next/
+public/data/
+test-results/
+playwright-report/
+.superpowers/
+*.tsbuildinfo
+next-env.d.ts
+.env*
