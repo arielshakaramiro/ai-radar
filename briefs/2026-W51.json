@@ -4,8 +4,8 @@
     "from": "2026-12-14",
     "to": "2026-12-20"
   },
-  "generatedAt": "2026-12-25T07:59:42.379Z",
-  "mode": "template",
+  "generatedAt": "2026-12-25T08:05:56.491Z",
+  "mode": "llm",
   "counts": {
     "papers": 40,
     "models": 347,
@@ -64,7 +64,7 @@
       "ref": "m:deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "note": "image-text-to-text, 4899 likes"
+      "note": "image-text-to-text, 5041 likes"
     },
     {
       "ref": "m:mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -76,13 +76,19 @@
       "ref": "m:meta-models/Muse-Glimmer-1.5-30B",
       "title": "meta-models/Muse-Glimmer-1.5-30B",
       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-      "note": "image-text-to-text, 1699 likes"
+      "note": "image-text-to-text, 1838 likes"
     },
     {
       "ref": "m:AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
       "title": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
       "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-      "note": "image-text-to-text, 968 likes"
+      "note": "image-text-to-text, 1057 likes"
+    },
+    {
+      "ref": "m:OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "note": "image-text-to-text, 954 likes"
     },
     {
       "ref": "m:mistralai/NemoChonk-Flash-422B-A24B-Preview",
@@ -91,22 +97,16 @@
       "note": "image-text-to-text, 937 likes"
     },
     {
-      "ref": "m:OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "note": "image-text-to-text, 904 likes"
-    },
-    {
       "ref": "m:unsloth/Muse-Glimmer-1.5-30B-GGUF",
       "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
       "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
-      "note": "image-text-to-text, 850 likes"
+      "note": "image-text-to-text, 933 likes"
     },
     {
       "ref": "m:unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
       "title": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
       "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
-      "note": "image-text-to-text, 683 likes"
+      "note": "image-text-to-text, 725 likes"
     },
     {
       "ref": "r:heygen-com/hyperframes",
@@ -181,88 +181,61 @@
       "note": "text #4, new in top 5"
     },
     {
-      "ref": "l:text:Claude Opus 5.5 (High)",
-      "title": "Claude Opus 5.5 (High) (anthropic)",
+      "ref": "l:vision:Claude Opus 5 (High)",
+      "title": "Claude Opus 5 (High) (anthropic)",
       "url": "https://lmarena.ai",
-      "note": "text #5, was #4"
+      "note": "vision #4, was #5"
+    },
+    {
+      "ref": "l:vision:Gemini 3.8 Flash (High)",
+      "title": "Gemini 3.8 Flash (High) (google)",
+      "url": "https://lmarena.ai",
+      "note": "vision #5, new in top 5"
     }
   ],
   "sections": [
     {
       "title": {
-        "en": "Papers",
-        "id": "Paper"
+        "en": "Agentic Harnesses Cut LLM Calls and Boost Success",
+        "id": "Agentic Harnesses Memperpendek Panggilan LLM dan Meningkatkan Keberhasilan"
       },
       "body": {
-        "en": "40 papers entered the digest this week.",
-        "id": "40 paper masuk digest minggu ini."
+        "en": "Several new papers show how to split robot tasks into small, checkable actions and use a large language model only for high‑level planning. This approach dramatically cuts LLM calls while improving success rates on long‑horizon manipulation and humanoid tasks.",
+        "id": "Beberapa makalah baru menunjukkan cara memecah tugas robot menjadi aksi kecil yang dapat diperiksa dan menggunakan model bahasa besar hanya untuk perencanaan tingkat tinggi. Pendekatan ini secara drastis mengurangi panggilan LLM sekaligus meningkatkan tingkat keberhasilan pada manipulasi jangka panjang dan tugas humanoid."
       },
       "refs": [
         "p:2612.22959",
         "p:2612.19034",
-        "p:2612.29210",
-        "p:2612.18668",
-        "p:2612.27115",
-        "p:2612.27086",
-        "p:2612.29125",
-        "p:2612.22794"
+        "p:2612.18668"
       ]
     },
     {
       "title": {
-        "en": "Models",
-        "id": "Model"
+        "en": "Vision‑Language Models Under Real‑World Medical Scenarios",
+        "id": "Model Vision‑Language di Skenario Medis Dunia Nyata"
       },
       "body": {
-        "en": "347 new models were added to the catalog.",
-        "id": "347 model baru masuk katalog."
+        "en": "The BrainTRACE v2 benchmark tests vision‑language models and agents on longitudinal brain MRI reports, covering 10,262 disease questions across 35 patient visits. A new harness with 18 specialist tools and 25 reading skills boosts performance on this challenging dataset.",
+        "id": "Benchmark BrainTRACE v2 menguji model vision‑language dan agen pada laporan MRI otak longitudinal, mencakup 10.262 pertanyaan penyakit di 35 kunjungan pasien. Sebuah harness baru dengan 18 alat khusus dan 25 keterampilan membaca meningkatkan kinerja pada dataset menantang ini."
+      },
+      "refs": [
+        "p:2612.27086"
+      ]
+    },
+    {
+      "title": {
+        "en": "New Image‑to‑Text Models and Repositories Gain Popularity",
+        "id": "Model dan Repositori Image‑to‑Text Mendapat Popularitas Baru"
+      },
+      "body": {
+        "en": "Several image‑to‑text models have received thousands of likes, including DeepSeek‑V4.1‑Flash‑1214 and Muse‑Glimmer‑1.5‑30B. Open-source repositories such as heygen‑com/hyperframes and mattpocock/skills have also seen significant star gains.",
+        "id": "Beberapa model image‑to‑text telah menerima ribuan likes, termasuk DeepSeek‑V4.1‑Flash‑1214 dan Muse‑Glimmer‑1.5‑30B. Repositori open‑source seperti heygen‑com/hyperframes dan mattpocock/skills juga telah memperoleh peningkatan bintang yang signifikan."
       },
       "refs": [
         "m:deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "m:mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "m:meta-models/Muse-Glimmer-1.5-30B",
-        "m:AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-        "m:mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "m:OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-        "m:unsloth/Muse-Glimmer-1.5-30B-GGUF",
-        "m:unsloth/DeepSeek-V4.1-Flash-1214-GGUF"
-      ]
-    },
-    {
-      "title": {
-        "en": "Trending repositories",
-        "id": "Repo trending"
-      },
-      "body": {
-        "en": "27 AI repositories appeared on GitHub trending.",
-        "id": "27 repositori AI muncul di GitHub trending."
-      },
-      "refs": [
         "r:heygen-com/hyperframes",
-        "r:mattpocock/skills",
-        "r:BitterSecurity/Decepticon",
-        "r:openai/plugins",
-        "r:shanraisshan/claude-code-best-practice",
-        "r:mksglu/context-mode",
-        "r:Leonxlnx/cinetic",
-        "r:obra/superpowers"
-      ]
-    },
-    {
-      "title": {
-        "en": "Leaderboard",
-        "id": "Leaderboard"
-      },
-      "body": {
-        "en": "5 changes in the top 5 of the arenas with a new snapshot. No new vision snapshot this week.",
-        "id": "5 perubahan di 5 besar arena yang punya snapshot baru. Tidak ada snapshot vision baru minggu ini."
-      },
-      "refs": [
-        "l:text:GPT-6.3 Astra (Max)",
-        "l:text:Gemini 4 Carbon (High)",
-        "l:text:Gemini 4 Argon (High)",
-        "l:text:Gemini 4 Neon (xHigh)",
-        "l:text:Claude Opus 5.5 (High)"
+        "r:mattpocock/skills"
       ]
     }
   ]
