@@ -1,0 +1,269 @@
+{
+  "week": {
+    "id": "2026-W51",
+    "from": "2026-12-14",
+    "to": "2026-12-20"
+  },
+  "generatedAt": "2026-12-25T04:27:35.549Z",
+  "mode": "template",
+  "counts": {
+    "papers": 40,
+    "models": 347,
+    "aiRepos": 27
+  },
+  "items": [
+    {
+      "ref": "p:2612.22959",
+      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
+      "url": "https://arxiv.org/abs/2612.22959",
+      "note": "AtomHarness splits robot tasks into small, checkable actions (atoms) and uses a large language model only for high‑level planning and error recovery, dramatically cutting LLM calls while boosting success rates."
+    },
+    {
+      "ref": "p:2612.19034",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "url": "https://arxiv.org/abs/2612.19034",
+      "note": "PLAMI lets a frozen vision‑language‑action model handle routine motions while a lightweight agent plans, monitors, and intervenes only when needed, cutting inference cost and boosting long‑horizon task success."
+    },
+    {
+      "ref": "p:2612.29210",
+      "title": "TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery",
+      "url": "https://arxiv.org/abs/2612.29210",
+      "note": "TriLoupe is a multimodal AI agent that can identify and discover insect species by jointly reasoning over images, DNA, and taxonomic text, and it can actively gather more evidence when needed. It outperforms existing methods on the new BIOSCAN‑Nova benchmark for both identification and discovery tas"
+    },
+    {
+      "ref": "p:2612.18668",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "url": "https://arxiv.org/abs/2612.18668",
+      "note": "Thinker‑RSI is a modular framework that lets a humanoid robot combine high‑level reasoning, a library of diverse skills, and real‑time motion control to perform tabletop and whole‑body tasks. It learns from each run, refining both its strategy planning and the underlying skill models so it gets bett"
+    },
+    {
+      "ref": "p:2612.27115",
+      "title": "Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning",
+      "url": "https://arxiv.org/abs/2612.27115",
+      "note": "ThinkMorph‑MiHa is a single AI that can both imagine images and call external tools to generate images for visual reasoning, switching between the two when one fails, which boosts accuracy on challenging tasks."
+    },
+    {
+      "ref": "p:2612.27086",
+      "title": "BrainTRACE v2: Benchmarking Vision-Language Models and Tool-Using Agents on Multi-Disease, Longitudinal Brain MRI",
+      "url": "https://arxiv.org/abs/2612.27086",
+      "note": "BrainTRACE v2 is the first benchmark that tests vision‑language models and agent systems on real‑world, longitudinal brain MRI reports, covering normal scans and 10,262 disease questions across 35 full patient visits. The new BrainReader harness, with 18 specialist tools and 25 reading skills, boost"
+    },
+    {
+      "ref": "p:2612.29125",
+      "title": "CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels",
+      "url": "https://arxiv.org/abs/2612.29125",
+      "note": "CuVerFlo is a tool that lets AI agents write Rust CUDA kernels and automatically prove they are correct, then run them on a GPU to double‑check the results. It uses a trusted floating‑point library and a GPU execution model to catch bugs that could silently corrupt numerical outputs."
+    },
+    {
+      "ref": "p:2612.22794",
+      "title": "PreferTripPlan: Benchmarking Preference-Aware Planning with LLMs",
+      "url": "https://arxiv.org/abs/2612.22794",
+      "note": "The paper introduces PreferTripPlan, a new benchmark that tests how well large language models can incorporate complex, structured user preferences into long‑term travel plans. In experiments, the best model only satisfies about 21% of the preferences directly, but a retrieval‑and‑repair loop boosts"
+    },
+    {
+      "ref": "m:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "note": "image-text-to-text, 4899 likes"
+    },
+    {
+      "ref": "m:mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "note": "image-text-to-text, 2579 likes"
+    },
+    {
+      "ref": "m:meta-models/Muse-Glimmer-1.5-30B",
+      "title": "meta-models/Muse-Glimmer-1.5-30B",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "note": "image-text-to-text, 1699 likes"
+    },
+    {
+      "ref": "m:AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "title": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "note": "image-text-to-text, 968 likes"
+    },
+    {
+      "ref": "m:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "note": "image-text-to-text, 937 likes"
+    },
+    {
+      "ref": "m:OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "note": "image-text-to-text, 904 likes"
+    },
+    {
+      "ref": "m:unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "note": "image-text-to-text, 850 likes"
+    },
+    {
+      "ref": "m:unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "title": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "note": "image-text-to-text, 683 likes"
+    },
+    {
+      "ref": "r:heygen-com/hyperframes",
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "note": "8037 stars gained. Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen."
+    },
+    {
+      "ref": "r:mattpocock/skills",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "note": "5977 stars gained. Skills for Real Engineers. Straight from my .agents directory."
+    },
+    {
+      "ref": "r:BitterSecurity/Decepticon",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "note": "5722 stars gained. Autonomous Hacking Agent for Red Team"
+    },
+    {
+      "ref": "r:openai/plugins",
+      "title": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "note": "3236 stars gained. OpenAI Plugins"
+    },
+    {
+      "ref": "r:shanraisshan/claude-code-best-practice",
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "note": "3202 stars gained. from vibe coding to agentic engineering - practice makes claude perfect"
+    },
+    {
+      "ref": "r:mksglu/context-mode",
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "note": "2494 stars gained. Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemin"
+    },
+    {
+      "ref": "r:Leonxlnx/cinetic",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "note": "1996 stars gained. Cinematic launch films and motion design from code, directed by your coding agent."
+    },
+    {
+      "ref": "r:obra/superpowers",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "note": "1872 stars gained. An agentic skills framework & software development methodology that works."
+    },
+    {
+      "ref": "l:text:GPT-6.3 Astra (Max)",
+      "title": "GPT-6.3 Astra (Max) (openai)",
+      "url": "https://lmarena.ai",
+      "note": "text #1, new in top 5"
+    },
+    {
+      "ref": "l:text:Gemini 4 Carbon (High)",
+      "title": "Gemini 4 Carbon (High) (google)",
+      "url": "https://lmarena.ai",
+      "note": "text #2, was #1"
+    },
+    {
+      "ref": "l:text:Gemini 4 Argon (High)",
+      "title": "Gemini 4 Argon (High) (google)",
+      "url": "https://lmarena.ai",
+      "note": "text #3, was #2"
+    },
+    {
+      "ref": "l:text:Gemini 4 Neon (xHigh)",
+      "title": "Gemini 4 Neon (xHigh) (google)",
+      "url": "https://lmarena.ai",
+      "note": "text #4, new in top 5"
+    },
+    {
+      "ref": "l:text:Claude Opus 5.5 (High)",
+      "title": "Claude Opus 5.5 (High) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "text #5, was #4"
+    }
+  ],
+  "sections": [
+    {
+      "title": {
+        "en": "Papers",
+        "id": "Paper"
+      },
+      "body": {
+        "en": "40 papers entered the digest this week.",
+        "id": "40 paper masuk digest minggu ini."
+      },
+      "refs": [
+        "p:2612.22959",
+        "p:2612.19034",
+        "p:2612.29210",
+        "p:2612.18668",
+        "p:2612.27115",
+        "p:2612.27086",
+        "p:2612.29125",
+        "p:2612.22794"
+      ]
+    },
+    {
+      "title": {
+        "en": "Models",
+        "id": "Model"
+      },
+      "body": {
+        "en": "347 new models were added to the catalog.",
+        "id": "347 model baru masuk katalog."
+      },
+      "refs": [
+        "m:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "m:mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "m:meta-models/Muse-Glimmer-1.5-30B",
+        "m:AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "m:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "m:OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+        "m:unsloth/Muse-Glimmer-1.5-30B-GGUF",
+        "m:unsloth/DeepSeek-V4.1-Flash-1214-GGUF"
+      ]
+    },
+    {
+      "title": {
+        "en": "Trending repositories",
+        "id": "Repo trending"
+      },
+      "body": {
+        "en": "27 AI repositories appeared on GitHub trending.",
+        "id": "27 repositori AI muncul di GitHub trending."
+      },
+      "refs": [
+        "r:heygen-com/hyperframes",
+        "r:mattpocock/skills",
+        "r:BitterSecurity/Decepticon",
+        "r:openai/plugins",
+        "r:shanraisshan/claude-code-best-practice",
+        "r:mksglu/context-mode",
+        "r:Leonxlnx/cinetic",
+        "r:obra/superpowers"
+      ]
+    },
+    {
+      "title": {
+        "en": "Leaderboard",
+        "id": "Leaderboard"
+      },
+      "body": {
+        "en": "5 changes in the arena top 5.",
+        "id": "5 perubahan di 5 besar arena."
+      },
+      "refs": [
+        "l:text:GPT-6.3 Astra (Max)",
+        "l:text:Gemini 4 Carbon (High)",
+        "l:text:Gemini 4 Argon (High)",
+        "l:text:Gemini 4 Neon (xHigh)",
+        "l:text:Claude Opus 5.5 (High)"
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { parseTrending } from '../lib/sources/trending';
 import { ARENAS, LANGS, type Leaderboard, type Meta, type ModelCategory } from '../lib/types';
 
 type Fetch = (url: string) => Promise<string>;
-const raw = (repo: string, path: string) =>
+export const raw = (repo: string, path: string) =>
   `https://raw.githubusercontent.com/arielshakaramiro/${repo}/main/${path}`;
 
 function nonEmpty<T>(rows: T[], name: string): T[] {
@@ -72,7 +72,7 @@ export async function buildData(fetchText: Fetch, outDir: string): Promise<Meta>
   return meta;
 }
 
-async function httpText(url: string): Promise<string> {
+export async function httpText(url: string): Promise<string> {
   const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
   return res.text();

@@ -21,3 +21,6 @@ test('search finds something', async ({ page }) => {
   await page.getByRole('searchbox').fill('agent');
   await expect(page.locator('.hits a').first()).toBeVisible();
 });
+test('brief archive opens', async ({ page }) => {
+  expect((await page.goto('/id/briefs'))!.status()).toBe(200);
+});
