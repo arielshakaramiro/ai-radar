@@ -24,3 +24,13 @@ test('search finds something', async ({ page }) => {
 test('brief archive opens', async ({ page }) => {
   expect((await page.goto('/id/briefs'))!.status()).toBe(200);
 });
+test('each page has its own title and a share preview', async ({ page, request }) => {
+  for (const [path, title] of [['/en', 'AI Radar'], ['/en/papers', 'Papers · AI Radar'], ['/id/briefs', 'Brief mingguan · AI Radar']]) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const res = await request.get(new URL(image!).pathname + new URL(image!).search);
+    expect([res.status(), res.headers()['content-type']]).toEqual([200, 'image/png']);
+  }
+});

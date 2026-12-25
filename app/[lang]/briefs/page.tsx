@@ -1,7 +1,10 @@
+import { pageTitle } from '@/lib/metadata';
 import Link from 'next/link';
 import { loadBriefs } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
+
+export const generateMetadata = pageTitle('briefs');
 
 export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;

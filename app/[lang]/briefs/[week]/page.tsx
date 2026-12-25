@@ -5,6 +5,9 @@ import type { Lang } from '@/lib/types';
 
 export const generateStaticParams = () => loadBriefs().map((b) => ({ week: b.week.id }));
 
+export const generateMetadata = async ({ params }: { params: Promise<{ week: string }> }) =>
+  ({ title: (await params).week });
+
 export default async function Page({ params }: { params: Promise<{ lang: Lang; week: string }> }) {
   const { lang, week } = await params;
   const brief = loadBriefs().find((b) => b.week.id === week);

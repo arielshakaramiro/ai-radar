@@ -11,7 +11,7 @@ export function LineFigure({ title, data, keys, fit }: { title: string; data: Se
       <ResponsiveContainer width="100%" height={320}>
         <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid stroke="var(--line)" vertical={false} />
-          <XAxis dataKey="date" stroke="var(--muted)" tickFormatter={(d: string) => d.slice(5)} minTickGap={24} />
+          <XAxis dataKey="date" stroke="var(--muted)" tickFormatter={(d: string) => d.slice(2)} minTickGap={24} />
           <YAxis stroke="var(--muted)" width={44} allowDecimals={false}
             domain={fit ? [(min: number) => Math.floor(min - 10), (max: number) => Math.ceil(max + 10)] : [0, 'auto']} />
           <Tooltip contentStyle={{ background: 'var(--surface)', border: '1px solid var(--line)' }} itemStyle={{ color: 'var(--ink)' }} />
