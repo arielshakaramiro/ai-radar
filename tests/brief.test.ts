@@ -49,7 +49,7 @@ describe('validateDraft', () => {
     ['only one section', draft(section())],
   ])('rejects %s', (_, raw) => expect(() => validateDraft(raw, facts)).toThrow());
   test('allows numbers that appear in facts, and code fences', () =>
-    expect(validateDraft('```json\n' + draft(section({ body: { en: 'It gained 30 stars.', id: 'Naik 30 bintang.' } }), section()) + '\n```', facts)).toHaveLength(2));
+    expect(validateDraft('```json\n' + draft(section({ body: { en: 'It gained 30 stars.', id: 'Naik 30 bintang.' }, refs: ['r:o/r'] }), section()) + '\n```', facts)).toHaveLength(2));
 });
 
 test('template brief is labelled and fully referenced', () => {
@@ -60,4 +60,21 @@ test('template brief is labelled and fully referenced', () => {
     expect(s.body.en && s.body.id).toBeTruthy();
     for (const r of s.refs) expect(known.has(r)).toBe(true);
   }
+});
+
+describe('after review', () => {
+  test('records arenas without a snapshot that week and says so', () => {
+    expect(facts.missingArenas).toEqual(['vision', 'webdev']);
+    const s = templateBrief(facts).sections.at(-1)!;
+    expect(s.body.en).toContain('No new vision, webdev snapshot');
+    expect(templateBrief(buildFacts({ ...data, standings: [] }, week)).sections.at(-1)!.body.en).not.toContain('0 changes');
+  });
+  const body = (en: string) => draft(section({ body: { en, id: 'x' } }), section());
+  test.each([
+    ['decimal read as a whole number', 'It gained 3.0 stars.'],
+    ['number from an item the section does not cite', 'It gained 30 stars.'],
+    ['a count of the week', '0 new models appeared.'],
+  ])('rejects %s', (_, en) => expect(() => validateDraft(draft(section({ body: { en, id: 'x' }, refs: ['p:1'] }), section()), facts)).toThrow());
+  test('allows the week dates and year', () =>
+    expect(validateDraft(body('From December 21 to 27, 2026 (week 52), agents led.'), facts)).toHaveLength(2));
 });

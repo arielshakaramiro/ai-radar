@@ -9,6 +9,9 @@ export function BriefArticle({ lang, brief, heading }: { lang: Lang; brief: Brie
     <article className="brief">
       <h2>{heading}</h2>
       <p className="fresh">{brief.week.from} – {brief.week.to}. {t(lang, brief.mode === 'llm' ? 'modeLlm' : 'modeTemplate')}</p>
+      <p>
+        {brief.counts.papers.toLocaleString(lang)} {t(lang, 'countPapers')}, {brief.counts.models.toLocaleString(lang)} {t(lang, 'countModels')}, {brief.counts.aiRepos.toLocaleString(lang)} {t(lang, 'countRepos')}
+      </p>
       {brief.sections.map((s) => (
         <section key={s.title.en}>
           <h3>{s.title[lang]}</h3>

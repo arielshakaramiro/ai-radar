@@ -2,7 +2,7 @@
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Series } from '@/lib/types';
 
-export interface Key { name: string; label: string; slot: number }
+export interface Key { name: string; label: string; slot: number; dash?: boolean }
 
 export function LineFigure({ title, data, keys, fit }: { title: string; data: Series[]; keys: Key[]; fit?: boolean }) {
   return (
@@ -18,7 +18,7 @@ export function LineFigure({ title, data, keys, fit }: { title: string; data: Se
           <Legend formatter={(v) => <span style={{ color: 'var(--ink)' }}>{v}</span>} />
           {[...keys].sort((a, b) => a.slot - b.slot).map((k) => (
             <Line key={k.name} dataKey={k.name} name={k.label} stroke={k.slot ? `var(--series-${k.slot})` : 'var(--muted)'}
-              strokeWidth={2} dot={data.length < 3} isAnimationActive={false} />
+              strokeWidth={2} strokeDasharray={k.dash ? '6 4' : undefined} dot={data.length < 3} isAnimationActive={false} />
           ))}
         </LineChart>
       </ResponsiveContainer>

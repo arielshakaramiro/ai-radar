@@ -1,10 +1,10 @@
 import { uniqueById } from '../search';
-import { ARENAS, type Model, type Paper, type Repo, type Standing } from '../types';
+import { ARENAS, type Arena, type Model, type Paper, type Repo, type Standing } from '../types';
 import type { Week } from './week';
 
 export interface BriefData { papers: Paper[]; models: Model[]; repos: Repo[]; standings: Standing[] }
 export interface FactItem { ref: string; title: string; url: string; note: string }
-export interface Facts { week: Week; counts: { papers: number; models: number; aiRepos: number }; items: FactItem[] }
+export interface Facts { week: Week; counts: { papers: number; models: number; aiRepos: number }; items: FactItem[]; missingArenas: Arena[] }
 
 export function buildFacts(data: BriefData, week: Week): Facts {
   const inWeek = (d: string) => d >= week.from && d <= week.to;
@@ -25,7 +25,8 @@ export function buildFacts(data: BriefData, week: Week): Facts {
       .map(({ row, gained }) => ({ ref: `r:${row.repo}`, title: row.repo, url: row.url, note: `${gained} stars gained. ${row.description.slice(0, 200)}` })),
     ...ARENAS.flatMap((arena) => leaderboardChanges(data.standings.filter((s) => s.arena === arena), week)),
   ];
-  return { week, counts: { papers: papers.length, models: models.length, aiRepos: repos.size }, items };
+  const missingArenas = ARENAS.filter((a) => !data.standings.some((s) => s.arena === a && inWeek(s.date)));
+  return { week, counts: { papers: papers.length, models: models.length, aiRepos: repos.size }, items, missingArenas };
 }
 
 function leaderboardChanges(s: Standing[], week: Week): FactItem[] {

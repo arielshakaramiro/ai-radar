@@ -1,7 +1,8 @@
 name: daily rebuild
 on:
   schedule:
-    - cron: "0 4 * * *"
+    # After the trackers have usually committed for the day.
+    - cron: "0 18 * * *"
   workflow_dispatch:
 permissions: {}
 jobs:

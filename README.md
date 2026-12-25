@@ -9,7 +9,7 @@ One bilingual (EN/ID) site over four self-updating trackers: new arXiv papers, n
                 └─► scripts/make-brief.ts ──► briefs/YYYY-Www.json
 ```
 
-The tracker repos are only read. If a source is unreachable, empty or changes its columns, the build fails and the previous deployment stays up.
+The tracker repos are only read. If a source is unreachable, cut off, shrinks, or holds invalid values, the build fails and the previous deployment stays up.
 
 ## The weekly brief
 
@@ -17,7 +17,7 @@ Counts are computed in code. A language model only writes the narrative, and a d
 
 - every section cites items that exist in that week's data,
 - it contains no links of its own,
-- every number in it appears in the facts,
+- every number written in digits appears in a cited item or is a date of that week (numbers spelled out as words are not checked),
 - both languages are present.
 
 After two rejected drafts, or without an API key, a labelled template with counts only is published. These checks limit invented facts; they do not prove that each sentence is correct, so the cited sources are shown next to the text.
