@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import { BriefArticle } from '@/components/BriefArticle';
 import { ExternalLink } from '@/components/DataTable';
 import { Freshness } from '@/components/Freshness';
-import { loadData } from '@/lib/data';
+import { loadBriefs, loadData } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import { uniqueById } from '@/lib/search';
 import { latestPerRepo } from '@/lib/trends';
@@ -16,6 +17,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   const board = loadData<Leaderboard>('leaderboard').latest.filter((s) => s.arena === 'text');
   const repos = latestPerRepo(loadData<Repo[]>('trending')).filter((r) => r.isAi && r.date === meta.latest.trending)
     .sort((a, b) => b.starsToday - a.starsToday);
+  const [brief] = loadBriefs();
   const sources = [
     { key: 'papers', date: meta.latest.papers, max: 3, items: papers.map((p) => ({ name: p.title, url: p.url })) },
     { key: 'models', date: meta.latest.models, max: 3, items: models.map((m) => ({ name: m.id, url: m.url })) },
@@ -25,6 +27,12 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   return (
     <>
       <h1>{t(lang, 'tagline')}</h1>
+      {brief ? (
+        <>
+          <BriefArticle lang={lang} brief={brief} heading={t(lang, 'latestBrief')} />
+          <p><Link href={`/${lang}/briefs`}>{t(lang, 'briefs')}</Link></p>
+        </>
+      ) : <p className="fresh">{t(lang, 'noBrief')}</p>}
       <div className="sources">
         {sources.map((s) => (
           <section key={s.key}>
