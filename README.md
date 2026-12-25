@@ -1,35 +1,60 @@
-# AI Radar
+<div align="center">
 
-One bilingual (EN/ID) site over four self-updating trackers: new arXiv papers, new Hugging Face models, LMArena leaderboards and trending AI repositories, plus a weekly brief.
+<img src="docs/header.svg" width="100%" alt="AI Radar: new papers, models, leaderboards and trending repos in one place">
 
-**Live: [ai-radar-drab.vercel.app](https://ai-radar-drab.vercel.app)**
+<p>
+  <a href="https://github.com/user-attachments/assets/52d3763f-d25c-4870-b0d3-57108b516597"><img src="docs/button-demo.svg" height="48" alt="Watch the demo (0:44)"></a>&nbsp;&nbsp;
+  <a href="https://ai-radar-drab.vercel.app"><img src="docs/button-live.svg" height="48" alt="Open the live site"></a>
+</p>
 
 [![ci](https://github.com/arielshakaramiro/ai-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/arielshakaramiro/ai-radar/actions/workflows/ci.yml)
+[![Next.js](https://img.shields.io/badge/Next.js-App_Router-0b2b33?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-0b2b33?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0b2b33)](LICENSE)
 
-https://github.com/user-attachments/assets/52d3763f-d25c-4870-b0d3-57108b516597
+</div>
 
-![Overview page](docs/home.jpg)
+<br>
 
-## Pages
+<a href="https://ai-radar-drab.vercel.app"><img src="docs/home.jpg" width="100%" alt="Overview page"></a>
 
-| Page | What is on it |
-|---|---|
-| Overview | counts for the week, the latest brief, newest items from each tracker |
-| Papers | arXiv papers with short summaries, filtered by category |
-| Models | new Hugging Face models, filtered by category, task and license |
-| Leaderboard | LMArena text, vision and webdev: best rating per lab and open-weight against proprietary over the past year |
-| Trending | trending repositories, weekly topic and language charts |
-| Weekly briefs | archive of every brief with its sources |
+## What you can do
 
-A search box in the header covers papers, models and repositories.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/papers.jpg" alt="Papers page">
+<h3>Read new papers</h3>
+arXiv papers with short summaries, filtered by category.
+</td>
+<td width="50%" valign="top">
+<img src="docs/models.jpg" alt="Models page">
+<h3>Scan new models</h3>
+New Hugging Face models, filtered by category, task and license.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/leaderboard.jpg" alt="Leaderboard page">
+<h3>See who leads</h3>
+LMArena text, vision and webdev: best rating per lab, and open-weight against proprietary over the past year.
+</td>
+<td width="50%" valign="top">
+<img src="docs/trending.jpg" alt="Trending page">
+<h3>Follow what is trending</h3>
+Trending repositories with weekly topic and language charts.
+</td>
+</tr>
+</table>
 
-![Leaderboard page](docs/leaderboard.jpg)
+The overview shows the week's counts, the newest items and the latest brief. One search box covers papers, models and repositories, and every brief is kept in an archive with its sources.
 
 ## How it works
 
-```
-4 tracker repos ──► scripts/build-data.ts ──► public/data/*.json ──► static Next.js pages
-                └─► scripts/make-brief.ts ──► briefs/YYYY-Www.json
+```mermaid
+flowchart LR
+  A["4 tracker repos"] --> B["build-data.ts"] --> C["public/data/*.json"] --> D["static Next.js pages"]
+  A --> E["make-brief.ts"] --> F["briefs/YYYY-Www.json"] --> D
 ```
 
 Data comes from [ai-paper-digest](https://github.com/arielshakaramiro/ai-paper-digest), [hf-model-watcher](https://github.com/arielshakaramiro/hf-model-watcher), [llm-leaderboard-tracker](https://github.com/arielshakaramiro/llm-leaderboard-tracker) and [trending-ai-repos](https://github.com/arielshakaramiro/trending-ai-repos). They are only read. If a source is unreachable, cut off, shrinks, or holds invalid values, the build fails and the previous deployment stays up.
@@ -51,7 +76,10 @@ After two rejected drafts, or without an API key, a labelled template with count
 
 Next.js (App Router), React, TypeScript, Recharts, Zod, Vitest and Playwright, hosted on Vercel.
 
-## Run it
+## For developers
+
+<details>
+<summary><b>Run it</b></summary>
 
 Needs Node.js 22 or newer.
 
@@ -63,7 +91,10 @@ npm test
 npm run e2e     # needs Google Chrome
 ```
 
-## Settings
+</details>
+
+<details>
+<summary><b>Settings</b></summary>
 
 | Name | Where | Purpose |
 |---|---|---|
@@ -72,7 +103,10 @@ npm run e2e     # needs Google Chrome
 | `COMMIT_NAME`, `COMMIT_EMAIL` | GitHub variables | author of the weekly brief commit |
 | `VERCEL_DEPLOY_HOOK_URL` | GitHub secret | daily rebuild |
 
-## Project layout
+</details>
+
+<details>
+<summary><b>Project layout</b></summary>
 
 | Folder | Contents |
 |---|---|
@@ -81,6 +115,8 @@ npm run e2e     # needs Google Chrome
 | `scripts/` | data build and brief generation |
 | `briefs/` | one JSON file per published week |
 | `tests/` | unit tests and browser smoke tests |
+
+</details>
 
 ## License
 
