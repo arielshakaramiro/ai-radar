@@ -26,7 +26,7 @@ const dir = () => mkdtempSync(join(tmpdir(), 'radar-'));
 test('writes data files and latest dates', async () => {
   const out = dir();
   const meta = await buildData(fake(), out);
-  expect(readdirSync(out).sort()).toEqual(['leaderboard.json', 'meta.json', 'models.json', 'papers.json', 'trending.json']);
+  expect(readdirSync(out).sort()).toEqual(['leaderboard.json', 'meta.json', 'models.json', 'papers.json', 'search.json', 'trending.json']);
   expect(meta.latest).toEqual({ papers: '2026-12-24', models: '2026-12-22', trending: '2026-12-23', leaderboard: '2026-12-18' });
 });
 test.each([

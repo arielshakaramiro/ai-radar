@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { toDocs } from '../lib/search';
 import { frontierByOrg, openVsClosed, parseLeaderboard } from '../lib/sources/leaderboard';
 import { parseModels } from '../lib/sources/models';
 import { parseDigest, parsePapers } from '../lib/sources/papers';
@@ -66,7 +67,7 @@ export async function buildData(fetchText: Fetch, outDir: string): Promise<Meta>
 
   // Write only after every source parsed, so a failed build never leaves a mix.
   mkdirSync(outDir, { recursive: true });
-  for (const [name, data] of Object.entries({ papers, models, trending, leaderboard: board, meta }))
+  for (const [name, data] of Object.entries({ papers, models, trending, leaderboard: board, search: toDocs(papers, models, trending), meta }))
     writeFileSync(join(outDir, `${name}.json`), JSON.stringify(data));
   return meta;
 }
