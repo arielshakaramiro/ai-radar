@@ -12,3 +12,7 @@ test('a repo seen on several days appears once, with its latest description', ()
   expect(out).toHaveLength(1);
   expect(out[0].text).toContain('new');
 });
+test('a model listed in two categories appears once', () => {
+  const m = { id: 'a/x', author: 'a', task: '', library: '', paramsB: null, license: '', category: 'vision' as const, languages: [], createdAt: '', firstSeen: '', likes: 1, downloads: 1, url: 'https://huggingface.co/a/x' };
+  expect(toDocs([], [m, { ...m, category: 'llm-indonesia' as const }], [])).toHaveLength(1);
+});

@@ -3,10 +3,12 @@ import type { Model, Paper, Repo } from './types';
 
 export interface Doc { kind: 'paper' | 'model' | 'repo'; title: string; text: string; url: string }
 
+export const uniqueById = <T extends { id: string }>(rows: T[]) => [...new Map(rows.map((r) => [r.id, r])).values()];
+
 export function toDocs(papers: Paper[], models: Model[], repos: Repo[]): Doc[] {
   return [
     ...papers.map((p): Doc => ({ kind: 'paper', title: p.title, text: `${p.categories.join(' ')} ${p.summary.en?.tldr ?? ''} ${p.summary.id?.tldr ?? ''}`, url: p.url })),
-    ...models.map((m): Doc => ({ kind: 'model', title: m.id, text: `${m.task} ${m.library} ${m.license}`, url: m.url })),
+    ...uniqueById(models).map((m): Doc => ({ kind: 'model', title: m.id, text: `${m.task} ${m.library} ${m.license}`, url: m.url })),
     ...latestPerRepo(repos).map((r): Doc => ({ kind: 'repo', title: r.repo, text: `${r.description} ${r.topics.join(' ')} ${r.language}`, url: r.url })),
   ].filter((d) => d.url);
 }
