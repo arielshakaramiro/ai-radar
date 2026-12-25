@@ -1,3 +1,4 @@
+import { SplitWords } from '@/components/SplitWords';
 import { pageTitle } from '@/lib/metadata';
 import { TrendingView } from '@/components/TrendingView';
 import { Freshness } from '@/components/Freshness';
@@ -11,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
   const { lang } = await params;
   return (
     <>
-      <h1>{t(lang, 'trending')}</h1>
+      <h1><SplitWords text={t(lang, 'trending')} /></h1>
       <Freshness lang={lang} date={loadData<Meta>('meta').latest.trending} maxDays={3} />
       <TrendingView lang={lang} />
     </>

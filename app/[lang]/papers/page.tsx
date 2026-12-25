@@ -1,3 +1,4 @@
+import { SplitWords } from '@/components/SplitWords';
 import { pageTitle } from '@/lib/metadata';
 import { PapersView } from '@/components/PapersView';
 import { Freshness } from '@/components/Freshness';
@@ -11,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
   const { lang } = await params;
   return (
     <>
-      <h1>{t(lang, 'papers')}</h1>
+      <h1><SplitWords text={t(lang, 'papers')} /></h1>
       <Freshness lang={lang} date={loadData<Meta>('meta').latest.papers} maxDays={3} />
       <PapersView lang={lang} />
     </>

@@ -1,3 +1,4 @@
+import { SplitWords } from '@/components/SplitWords';
 import { pageTitle } from '@/lib/metadata';
 import { LeaderboardView } from '@/components/LeaderboardView';
 import { loadData } from '@/lib/data';
@@ -10,7 +11,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
   const { lang } = await params;
   return (
     <>
-      <h1>{t(lang, 'leaderboard')}</h1>
+      <h1><SplitWords text={t(lang, 'leaderboard')} /></h1>
       <LeaderboardView lang={lang} board={loadData<Leaderboard>('leaderboard')} dates={loadData<Meta>('meta').arenas} />
     </>
   );

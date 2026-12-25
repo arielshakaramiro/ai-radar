@@ -34,3 +34,8 @@ test('each page has its own title and a share preview', async ({ page, request }
     expect([res.status(), res.headers()['content-type']]).toEqual([200, 'image/png']);
   }
 });
+test('switching arenas leaves no old date labels behind', async ({ page }) => {
+  await page.goto('/en/leaderboard');
+  for (const arena of ['vision', 'webdev', 'text', 'vision']) await page.getByRole('button', { name: arena, exact: true }).click();
+  await expect(page.locator('main > .fresh')).toHaveCount(1);
+});
