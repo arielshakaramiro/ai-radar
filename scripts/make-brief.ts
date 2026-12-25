@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { buildFacts } from '../lib/brief/facts';
 import { makeBrief, type Call } from '../lib/brief/llm';
+import { requestDraft } from '../lib/brief/request';
 import { previousIsoWeek } from '../lib/brief/week';
 import { parseLeaderboard } from '../lib/sources/leaderboard';
 import { ARENAS } from '../lib/types';
@@ -14,16 +15,11 @@ const standings = (await Promise.all(ARENAS.map(async (a) =>
   parseLeaderboard(await httpText(raw('llm-leaderboard-tracker', `data/${a}.csv`)), a)))).flat();
 
 const key = process.env.LLM_API_KEY?.trim();
-const call: Call | null = !key ? null : async (prompt) => {
-  const res = await fetch(`${(process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, '')}/chat/completions`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: process.env.LLM_MODEL || 'openai/gpt-oss-20b', temperature: 0.3, messages: [{ role: 'user', content: prompt }] }),
-    signal: AbortSignal.timeout(120_000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return (await res.json()).choices[0].message.content;
-};
+const call: Call | null = !key ? null : (prompt) => requestDraft(prompt, {
+  key,
+  base: process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1',
+  model: process.env.LLM_MODEL || 'openai/gpt-oss-20b',
+});
 
 const facts = buildFacts({ papers: load('papers'), models: load('models'), repos: load('trending'), standings }, week);
 const file = `briefs/${week.id}.json`;
