@@ -39,3 +39,11 @@ test('switching arenas leaves no old date labels behind', async ({ page }) => {
   for (const arena of ['vision', 'webdev', 'text', 'vision']) await page.getByRole('button', { name: arena, exact: true }).click();
   await expect(page.locator('main > .fresh')).toHaveCount(1);
 });
+test('search result kind labels stay on one line', async ({ page }) => {
+  await page.goto('/en');
+  await page.getByRole('searchbox').fill('agent');
+  await expect(page.locator('.hits a').first()).toBeVisible();
+  const lines = await page.locator('.hits li > span').evaluateAll((els) =>
+    els.map((el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; }));
+  expect(Math.max(...lines)).toBe(1);
+});
