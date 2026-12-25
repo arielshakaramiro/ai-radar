@@ -1,0 +1,33 @@
+name: weekly brief
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weekly-brief
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run brief
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+      - name: Commit brief
+        env:
+          GIT_AUTHOR_NAME: ${{ vars.COMMIT_NAME }}
+          GIT_AUTHOR_EMAIL: ${{ vars.COMMIT_EMAIL }}
+          GIT_COMMITTER_NAME: ${{ vars.COMMIT_NAME }}
+          GIT_COMMITTER_EMAIL: ${{ vars.COMMIT_EMAIL }}
+        run: |
+          test -n "$GIT_AUTHOR_NAME" && test -n "$GIT_AUTHOR_EMAIL" || { echo "Set the COMMIT_NAME and COMMIT_EMAIL variables"; exit 1; }
+          git add briefs
+          git diff --cached --quiet && exit 0
+          git commit -m "brief: weekly update"
+          git push
