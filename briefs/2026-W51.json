@@ -4,7 +4,7 @@
     "from": "2026-12-14",
     "to": "2026-12-20"
   },
-  "generatedAt": "2026-12-25T04:27:35.549Z",
+  "generatedAt": "2026-12-25T04:34:40.069Z",
   "mode": "template",
   "counts": {
     "papers": 40,
@@ -254,8 +254,8 @@
         "id": "Leaderboard"
       },
       "body": {
-        "en": "5 changes in the arena top 5.",
-        "id": "5 perubahan di 5 besar arena."
+        "en": "5 changes in the top 5 of the arenas with a new snapshot. No new vision snapshot this week.",
+        "id": "5 perubahan di 5 besar arena yang punya snapshot baru. Tidak ada snapshot vision baru minggu ini."
       },
       "refs": [
         "l:text:GPT-6.3 Astra (Max)",

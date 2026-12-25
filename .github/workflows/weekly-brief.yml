@@ -1,7 +1,8 @@
 name: weekly brief
 on:
   schedule:
-    - cron: "0 4 * * 1"
+    # Tuesday: the leaderboard tracker often commits late on Monday.
+    - cron: "0 4 * * 2"
   workflow_dispatch:
 permissions:
   contents: write

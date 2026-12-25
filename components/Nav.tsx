@@ -5,7 +5,7 @@ import { t, type Key } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import { SearchBox } from './SearchBox';
 
-const PAGES: [string, Key][] = [['', 'home'], ['/papers', 'papers'], ['/models', 'models'], ['/leaderboard', 'leaderboard'], ['/trending', 'trending']];
+const PAGES: [string, Key][] = [['', 'home'], ['/papers', 'papers'], ['/models', 'models'], ['/leaderboard', 'leaderboard'], ['/trending', 'trending'], ['/briefs', 'briefs']];
 
 export function Nav({ lang }: { lang: Lang }) {
   const path = usePathname();
@@ -15,7 +15,7 @@ export function Nav({ lang }: { lang: Lang }) {
       <Link className="brand" href={`/${lang}`}>AI Radar</Link>
       <nav>
         {PAGES.map(([p, k]) => (
-          <Link key={k} href={`/${lang}${p}`} aria-current={path === `/${lang}${p}` ? 'page' : undefined}>{t(lang, k)}</Link>
+          <Link key={k} href={`/${lang}${p}`} aria-current={path === `/${lang}${p}` || (p && path.startsWith(`/${lang}${p}/`)) ? 'page' : undefined}>{t(lang, k)}</Link>
         ))}
       </nav>
       <SearchBox lang={lang} />

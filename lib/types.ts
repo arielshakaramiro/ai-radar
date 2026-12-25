@@ -32,6 +32,8 @@ export interface Leaderboard {
 export interface Meta {
   builtAt: string;
   latest: { papers: string; models: string; trending: string; leaderboard: string };
+  arenas: Record<Arena, string>;
+  categories: Record<ModelCategory, string>;
 }
 
 export function safeUrl(u: string): string | null {

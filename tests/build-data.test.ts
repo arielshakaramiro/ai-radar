@@ -21,11 +21,12 @@ function fake(over: Record<string, string | null> = {}) {
     return body;
   };
 }
+const lax = { minRows: {}, minSummaryShare: 0 };
 const dir = () => mkdtempSync(join(tmpdir(), 'radar-'));
 
 test('writes data files and latest dates', async () => {
   const out = dir();
-  const meta = await buildData(fake(), out);
+  const meta = await buildData(fake(), out, lax);
   expect(readdirSync(out).sort()).toEqual(['leaderboard.json', 'meta.json', 'models.json', 'papers.json', 'search.json', 'trending.json']);
   expect(meta.latest).toEqual({ papers: '2026-12-24', models: '2026-12-22', trending: '2026-12-23', leaderboard: '2026-12-18' });
 });
@@ -36,7 +37,36 @@ test.each([
 ])('rejects on %s and keeps existing output', async (_, body) => {
   const out = dir();
   writeFileSync(join(out, 'meta.json'), 'old');
-  await expect(buildData(fake({ 'trending.csv': body }), out)).rejects.toThrow();
+  await expect(buildData(fake({ 'trending.csv': body }), out, lax)).rejects.toThrow();
   expect(readFileSync(join(out, 'meta.json'), 'utf8')).toBe('old');
   expect(readdirSync(out)).toEqual(['meta.json']);
+});
+
+const bad = (name: string, from: string, to: string) => fake({ [name]: files[name].replace(from, to) });
+test.each([
+  ['non-ISO date', bad('papers.csv', '2026-12-24,1', '24/12/2026,1')],
+  ['non-numeric rating', bad('text.csv', 'MIT,1,', 'MIT,n/a,')],
+  ['empty id', bad('trending.csv', ',o/r,', ',,')],
+  ['cut off file', fake({ 'trending.csv': files['trending.csv'].slice(0, -4) })],
+])('rejects a source with %s', async (_, f) => {
+  await expect(buildData(f, dir(), lax)).rejects.toThrow();
+});
+test('rejects a source that shrank', async () => {
+  await expect(buildData(fake(), dir(), { minRows: { papers: 2 }, minSummaryShare: 0 })).rejects.toThrow(/papers/);
+});
+test('rejects when digests no longer yield summaries', async () => {
+  await expect(buildData(fake(), dir(), { minRows: {}, minSummaryShare: 0.5 })).rejects.toThrow(/summar/);
+});
+test('reports dates per arena and category, and the oldest category for models', async () => {
+  const f = fake();
+  const meta = await buildData(async (u) => {
+    const body = await f(u);
+    if (u.endsWith('speech.csv')) return body.replace('2026-12-22', '2026-11-01');
+    if (u.endsWith('data/vision.csv') && u.includes('leaderboard')) return body.replace('2026-12-18', '2026-11-25');
+    return body;
+  }, dir(), lax);
+  expect(meta.arenas).toEqual({ text: '2026-12-18', vision: '2026-11-25', webdev: '2026-12-18' });
+  expect(meta.categories.speech).toBe('2026-11-01');
+  expect(meta.latest.models).toBe('2026-11-01');
+  expect(meta.latest.leaderboard).toBe('2026-12-18');
 });
