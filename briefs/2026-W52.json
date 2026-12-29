@@ -1,0 +1,258 @@
+{
+  "week": {
+    "id": "2026-W52",
+    "from": "2026-12-21",
+    "to": "2026-12-27"
+  },
+  "generatedAt": "2026-12-29T11:58:54.468Z",
+  "mode": "llm",
+  "counts": {
+    "papers": 50,
+    "models": 265,
+    "aiRepos": 50
+  },
+  "items": [
+    {
+      "ref": "p:2612.30952",
+      "title": "UREA: Read Like a Chemist, Commit Like a Compiler",
+      "url": "https://arxiv.org/abs/2612.30952",
+      "note": "UREA is a multimodal system that reads entire chemistry papers, cross‑references figures and text, and compiles reaction data into a verified ledger, achieving 89.73 % F1 on whole‑document extraction."
+    },
+    {
+      "ref": "p:2612.37124",
+      "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+      "url": "https://arxiv.org/abs/2612.37124",
+      "note": "MAG shows that a single large model can handle retrieval, filtering, reranking, and search planning by sharing its layers, achieving near‑state‑of‑the‑art recall on MuSiQue while cutting reranking time by 26%."
+    },
+    {
+      "ref": "p:2612.39625",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "note": "Agent‑Venus builds small, safe LLM agents that can handle long‑horizon tasks without sacrificing performance. It uses a recursive self‑improvement loop, safety‑aware training, and a 256K‑token multimodal context to stay both competent and aligned, beating larger baselines on most benchmarks."
+    },
+    {
+      "ref": "p:2612.41332",
+      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+      "url": "https://arxiv.org/abs/2612.41332",
+      "note": "CADFlow is a new benchmark with 130 real‑world CAD tasks that test multimodal LLM agents on full professional design workflows, showing current models score only about 72/100 and often fail to keep long‑horizon coherence."
+    },
+    {
+      "ref": "p:2612.34423",
+      "title": "RoboColon: Evidence-Grounded Multi-Agent Collaboration for Trustworthy Polyp Diagnosis",
+      "url": "https://arxiv.org/abs/2612.34423",
+      "note": "RoboColon uses a multi‑agent debate system that first pulls visual and guideline evidence, then lets agents argue and correct each other in stages, producing a short, evidence‑based polyp diagnosis that is more accurate than single‑agent methods."
+    },
+    {
+      "ref": "p:2612.37651",
+      "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+      "url": "https://arxiv.org/abs/2612.37651",
+      "note": "PurpAgent Harness adds security checks into coding agents by turning repo data into clear security rules, boosting both functional and security success rates. The new PurpAgent 27B model can write and review code in one go, outperforming other open‑source models on both correctness and safety."
+    },
+    {
+      "ref": "p:2612.37361",
+      "title": "StateBundle: Cause-Centered Evidence Selection for Agentic Data-Center Operations",
+      "url": "https://arxiv.org/abs/2612.37361",
+      "note": "StateBundle is a method that picks the most relevant telemetry data for data‑center fault‑handling agents, cutting the amount of information they need to process by up to 80% while boosting success rates. It does this by selecting key evidence anchors and gathering supporting observations through cr"
+    },
+    {
+      "ref": "p:2612.41344",
+      "title": "DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support",
+      "url": "https://arxiv.org/abs/2612.41344",
+      "note": "DemenCare is a new evaluation framework that rates AI answers for dementia caregivers on safety, actionability, empathy, clarity, and grounding. In pilot tests, AI responses scored higher than peer answers on most metrics, but better grounding didn’t automatically mean more empathy or crisis support"
+    },
+    {
+      "ref": "m:ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "title": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "note": "image-text-to-text, 655 likes"
+    },
+    {
+      "ref": "m:neuphonic/neutts-mini-1",
+      "title": "neuphonic/neutts-mini-1",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "note": "text-to-speech, 649 likes"
+    },
+    {
+      "ref": "m:inclusionAI/Ling-3.3-flash",
+      "title": "inclusionAI/Ling-3.3-flash",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "note": "image-text-to-text, 549 likes"
+    },
+    {
+      "ref": "m:tencent/Hy4.1-flash",
+      "title": "tencent/Hy4.1-flash",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "note": "image-text-to-text, 548 likes"
+    },
+    {
+      "ref": "m:nokeepai/Qwen4-35B-A3B-Unbound",
+      "title": "nokeepai/Qwen4-35B-A3B-Unbound",
+      "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
+      "note": "image-text-to-text, 521 likes"
+    },
+    {
+      "ref": "m:ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "title": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "note": "image-text-to-text, 445 likes"
+    },
+    {
+      "ref": "m:ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "title": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "note": "image-text-to-text, 387 likes"
+    },
+    {
+      "ref": "m:aimlapi/Muse-Glimmer-1.5-30B-Uncensored-Abliterated",
+      "title": "aimlapi/Muse-Glimmer-1.5-30B-Uncensored-Abliterated",
+      "url": "https://huggingface.co/aimlapi/Muse-Glimmer-1.5-30B-Uncensored-Abliterated",
+      "note": "image-text-to-text, 338 likes"
+    },
+    {
+      "ref": "r:NVIDIA/NOCA",
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "note": "7144 stars gained. NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines."
+    },
+    {
+      "ref": "r:nextlevelbuilder/ui-ux-pro-max-skill",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "note": "6193 stars gained. An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+    },
+    {
+      "ref": "r:Leonxlnx/cinetic",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "note": "5244 stars gained. Cinematic launch films and motion design from code, directed by your coding agent."
+    },
+    {
+      "ref": "r:kalil0321/reverse-api-engineer",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "note": "4721 stars gained. Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+    },
+    {
+      "ref": "r:stablyai/orca",
+      "title": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "note": "3035 stars gained. Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
+    },
+    {
+      "ref": "r:openhackai/OpenHack",
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "note": "2734 stars gained. The #1 Open Source Pentest Harness"
+    },
+    {
+      "ref": "r:fastrepl/anarlog",
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "note": "2501 stars gained. Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
+    },
+    {
+      "ref": "r:ccch1mneyyy/dsh-Go",
+      "title": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "note": "2375 stars gained. dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+    },
+    {
+      "ref": "l:vision:GPT-6.3 Astra (Max)",
+      "title": "GPT-6.3 Astra (Max) (openai)",
+      "url": "https://lmarena.ai",
+      "note": "vision #1, new in top 5"
+    },
+    {
+      "ref": "l:vision:Claude Fable 5 (High)",
+      "title": "Claude Fable 5 (High) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "vision #2, was #1"
+    },
+    {
+      "ref": "l:vision:Claude Fable 5.1 (Max)",
+      "title": "Claude Fable 5.1 (Max) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "vision #3, was #2"
+    },
+    {
+      "ref": "l:vision:Claude Opus 5.5 (High)",
+      "title": "Claude Opus 5.5 (High) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "vision #4, was #3"
+    },
+    {
+      "ref": "l:vision:Muse Wonder (Max)",
+      "title": "Muse Wonder (Max) (meta)",
+      "url": "https://lmarena.ai",
+      "note": "vision #5, new in top 5"
+    },
+    {
+      "ref": "l:webdev:Claude Opus 5.6 (High)",
+      "title": "Claude Opus 5.6 (High) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "webdev #2, new in top 5"
+    },
+    {
+      "ref": "l:webdev:Claude Opus 5.5 (Max)",
+      "title": "Claude Opus 5.5 (Max) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "webdev #3, was #2"
+    },
+    {
+      "ref": "l:webdev:Claude Fable 5.2 (xHigh)",
+      "title": "Claude Fable 5.2 (xHigh) (anthropic)",
+      "url": "https://lmarena.ai",
+      "note": "webdev #4, was #3"
+    },
+    {
+      "ref": "l:webdev:Kimi K3.2 Flash (Max)",
+      "title": "Kimi K3.2 Flash (Max) (moonshot)",
+      "url": "https://lmarena.ai",
+      "note": "webdev #5, new in top 5"
+    }
+  ],
+  "sections": [
+    {
+      "title": {
+        "en": "Multimodal Agent Benchmarks",
+        "id": "Uji Coba Agen Multimodal"
+      },
+      "body": {
+        "en": "New benchmarks such as CADFlow and RoboColon test agents on real‑world design and medical tasks, revealing that current models score only about 72/100 on CADFlow and still struggle with long‑horizon coherence. These studies highlight the gap between vision‑language capabilities and practical workflow integration.",
+        "id": "Uji coba agen multimodal menunjukkan bahwa model saat ini hanya mencapai skor sekitar 72/100 pada CADFlow dan masih kesulitan dengan koherensi jangka panjang."
+      },
+      "refs": [
+        "p:2612.41332",
+        "p:2612.34423"
+      ]
+    },
+    {
+      "title": {
+        "en": "Safety‑Focused Agent Development",
+        "id": "Pengembangan Agen Berfokus pada Keamanan"
+      },
+      "body": {
+        "en": "Agent‑Venus and PurpAgent introduce safety‑aware training loops and security reasoning, enabling small agents to perform long‑horizon tasks while maintaining alignment and code safety. These approaches outperform larger baselines on most benchmarks and improve both functional and security success rates.",
+        "id": "Agent‑Venus dan PurpAgent memperkenalkan pelatihan berfokus pada keamanan, memungkinkan agen kecil melakukan tugas jangka panjang sambil mempertahankan keselarasan dan keamanan kode."
+      },
+      "refs": [
+        "p:2612.39625",
+        "p:2612.37651"
+      ]
+    },
+    {
+      "title": {
+        "en": "Efficient Retrieval and Evidence Selection",
+        "id": "Penyaringan dan Seleksi Bukti Efisien"
+      },
+      "body": {
+        "en": "MAG demonstrates that a single large model can handle retrieval, reranking, and search planning, cutting reranking time by 26%. StateBundle further reduces data‑center agent workload by up to 80% by selecting only the most relevant telemetry evidence.",
+        "id": "MAG menunjukkan bahwa satu model besar dapat menangani pencarian, penyaringan, dan perencanaan pencarian, mengurangi waktu penyaringan sebesar 26%. StateBundle lebih lanjut mengurangi beban agen pusat data hingga 80% dengan memilih bukti telemetri yang paling relevan."
+      },
+      "refs": [
+        "p:2612.37124",
+        "p:2612.37361"
+      ]
+    }
+  ]
+}
